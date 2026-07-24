@@ -4,25 +4,22 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { getGlobal } from '@/lib/payload'
 import { mediaUrl, mediaAlt } from '@/lib/media'
+import { PageHero } from '@/components/PageHero'
 import type { CommunityPage as CommunityPageType } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Community' }
 
 export default async function CommunityPage() {
   const data = await getGlobal<CommunityPageType>('community-page')
-  const heroUrl = mediaUrl(data.heroImage)
 
   return (
     <>
-      <section className="page-header">
-        <div className="container">
-          <p className="eyebrow">{data.subheading ?? 'Ways I Support My Community'}</p>
-          <h1>{data.heading ?? 'Community'}</h1>
-          {heroUrl && (
-            <img className="hero-image" src={heroUrl} alt={mediaAlt(data.heroImage, 'Community')} />
-          )}
-        </div>
-      </section>
+      <PageHero
+        eyebrow={data.subheading ?? 'Ways I Support My Community'}
+        title={data.heading ?? 'Community'}
+        imageUrl={mediaUrl(data.heroImage)}
+        imageAlt={mediaAlt(data.heroImage, 'Community')}
+      />
 
       <section className="section section--warm">
         <div className="container">

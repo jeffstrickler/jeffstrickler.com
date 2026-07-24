@@ -5,6 +5,7 @@ import React from 'react'
 import { getGlobal } from '@/lib/payload'
 import { mediaUrl, mediaAlt } from '@/lib/media'
 import { RichText } from '@/components/RichText'
+import { PageHero } from '@/components/PageHero'
 import type { HomePage as HomePageType, SiteSetting } from '@/payload-types'
 
 export default async function HomePage() {
@@ -31,17 +32,17 @@ export default async function HomePage() {
 
   return (
     <>
-      {banner && (
-        <div className="home-banner">
-          <img src={banner.url} alt={banner.alt} />
-        </div>
-      )}
+      <PageHero
+        size="lg"
+        eyebrow={settings.tagline ?? 'Made in Cascadia'}
+        title={home.heading ?? 'Hello Friend -'}
+        imageUrl={banner?.url}
+        imageAlt={banner?.alt ?? 'Jeff Strickler'}
+      />
 
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <p className="eyebrow">{settings.tagline ?? 'Made in Cascadia'}</p>
-            <h1>{home.heading ?? 'Hello Friend -'}</h1>
             <RichText data={home.intro} />
           </div>
 

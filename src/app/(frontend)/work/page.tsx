@@ -6,27 +6,24 @@ import type { Metadata } from 'next'
 import { getGlobal } from '@/lib/payload'
 import { mediaUrl, mediaAlt } from '@/lib/media'
 import { RichText } from '@/components/RichText'
+import { PageHero } from '@/components/PageHero'
 import type { WorkPage as WorkPageType } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Work' }
 
 export default async function WorkPage() {
   const data = await getGlobal<WorkPageType>('work-page')
-  const heroUrl = mediaUrl(data.heroImage)
 
   return (
     <>
-      <section className="page-header">
-        <div className="container">
-          <p className="eyebrow">Experience</p>
-          <h1>{data.heading ?? 'Work'}</h1>
-          {heroUrl && (
-            <img className="hero-image" src={heroUrl} alt={mediaAlt(data.heroImage, 'Jeff Strickler at work')} />
-          )}
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Experience"
+        title={data.heading ?? 'Work'}
+        imageUrl={mediaUrl(data.heroImage)}
+        imageAlt={mediaAlt(data.heroImage, 'Jeff Strickler at work')}
+      />
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="container">
           {(data.entries ?? []).map((entry, i) => {
             const url = mediaUrl(entry.image)

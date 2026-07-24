@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { getGlobal } from '@/lib/payload'
 import { ContactForm } from '@/components/ContactForm'
 import { SocialIcons } from '@/components/SocialIcons'
+import { PageHero } from '@/components/PageHero'
 import type { ContactPage as ContactPageType, SiteSetting } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Connect' }
@@ -16,37 +17,37 @@ export default async function ContactUsPage() {
   ])
 
   return (
-    <section className="section">
-      <div className="container">
-        <p className="eyebrow">{settings.tagline ?? 'Made in Cascadia'}</p>
-        <h1>{contact.heading ?? "Let's Connect"}</h1>
-        {contact.subheading && (
-          <p className="lead" style={{ maxWidth: '55ch' }}>
-            {contact.subheading}
-          </p>
-        )}
+    <>
+      <PageHero
+        eyebrow={settings.tagline ?? 'Made in Cascadia'}
+        title={contact.heading ?? "Let's Connect"}
+        subtitle={contact.subheading}
+      />
 
-        <div className="contact-grid" style={{ marginTop: '2rem' }}>
-          <div>
-            {settings.phone && (
-              <p className="contact-detail">
-                <strong>Phone:</strong>{' '}
-                <a href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}>{settings.phone}</a>
-              </p>
-            )}
-            {settings.email && (
-              <p className="contact-detail">
-                <strong>Email:</strong> <a href={`mailto:${settings.email}`}>{settings.email}</a>
-              </p>
-            )}
-            <div style={{ marginTop: '1rem' }}>
-              <SocialIcons social={settings.social} />
+      <section className="section">
+        <div className="container">
+          <div className="contact-grid">
+            <div>
+              {settings.phone && (
+                <p className="contact-detail">
+                  <strong>Phone:</strong>{' '}
+                  <a href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}>{settings.phone}</a>
+                </p>
+              )}
+              {settings.email && (
+                <p className="contact-detail">
+                  <strong>Email:</strong> <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                </p>
+              )}
+              <div style={{ marginTop: '1rem' }}>
+                <SocialIcons social={settings.social} />
+              </div>
             </div>
-          </div>
 
-          <ContactForm submitLabel={contact.submitLabel ?? 'Send'} />
+            <ContactForm submitLabel={contact.submitLabel ?? 'Send'} />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
