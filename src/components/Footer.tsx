@@ -5,8 +5,9 @@ import { SocialIcons } from './SocialIcons'
 
 const fallbackFooterLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/projects' },
   { label: 'Thoughts', href: '/thoughts' },
+  { label: 'Community', href: '/community' },
+  { label: 'Work', href: '/work' },
 ]
 
 export function Footer({ settings }: { settings: SiteSetting }) {

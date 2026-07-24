@@ -15,6 +15,24 @@ const textNode = (text: string): Node => ({
   version: 1,
 })
 
+/** Plain inline text run, for use inside `paragraphOf`. */
+export const text = (value: string): Node => textNode(value)
+
+/** Inline hyperlink, for use inside `paragraphOf`. */
+export const link = (label: string, url: string, newTab = true): Node => ({
+  type: 'link',
+  version: 3,
+  format: '',
+  indent: 0,
+  direction: 'ltr',
+  fields: {
+    linkType: 'custom',
+    url,
+    newTab,
+  },
+  children: [textNode(label)],
+})
+
 export const paragraph = (text: string): Node => ({
   type: 'paragraph',
   format: '',
@@ -24,6 +42,18 @@ export const paragraph = (text: string): Node => ({
   textFormat: 0,
   textStyle: '',
   children: [textNode(text)],
+})
+
+/** A paragraph built from mixed inline nodes (text + links). */
+export const paragraphOf = (children: Node[]): Node => ({
+  type: 'paragraph',
+  format: '',
+  indent: 0,
+  version: 1,
+  direction: 'ltr',
+  textFormat: 0,
+  textStyle: '',
+  children,
 })
 
 export const heading = (text: string, tag: 'h2' | 'h3' = 'h2'): Node => ({

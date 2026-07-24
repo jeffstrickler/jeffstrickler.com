@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url'
 import type { Payload } from 'payload'
 import { getPayload } from 'payload'
 import config from '../payload.config'
-import { paragraphs, richText, paragraph, bulletList } from './lexical'
+import { paragraphs, richText, paragraph, paragraphOf, bulletList, text, link } from './lexical'
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@jeffstrickler.com'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'ChangeMe123!'
@@ -123,8 +123,9 @@ async function seed() {
       ],
       footerLinks: [
         { label: 'Home', href: '/' },
-        { label: 'Projects', href: '/projects' },
         { label: 'Thoughts', href: '/thoughts' },
+        { label: 'Community', href: '/community' },
+        { label: 'Work', href: '/work' },
       ],
     },
   })
@@ -206,9 +207,18 @@ async function seed() {
         {
           title: 'Real Estate',
           period: '2020 - Present',
-          body: paragraphs([
-            'I assist people with their real estate needs in Walla Walla, Pasco, and Milton-Freewater as a licensed Realtor. If you are considering buying or selling, connect with me to learn more about the area and local market.',
-            'It is a joy to see people in homes that fit their lives and to see for my clients the wealth-building benefits that real estate can play as part of everyone’s financial portfolio.',
+          body: richText([
+            paragraph(
+              'I assist people with their real estate needs in Walla Walla, Pasco, and Milton-Freewater as a licensed Realtor. If you are considering buying or selling, connect with me to learn more about the area and local market.',
+            ),
+            paragraph(
+              'It is a joy to see people in homes that fit their lives and to see for my clients the wealth-building benefits that real estate can play as part of everyone’s financial portfolio.',
+            ),
+            paragraphOf([
+              text('Learn more about my services at '),
+              link('www.cascadianrealestate.com', 'https://www.cascadianrealestate.com'),
+              text('.'),
+            ]),
           ]),
           cta: { label: 'Connect with me', href: '/contact-us' },
           image: media.realEstate,
