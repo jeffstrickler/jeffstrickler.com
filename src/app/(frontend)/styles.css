@@ -106,12 +106,12 @@ img {
 }
 .site-header.is-transparent {
   background: linear-gradient(to bottom, rgba(8, 18, 30, 0.55), rgba(8, 18, 30, 0));
-  border-bottom: 1px solid transparent;
+  border-bottom: none;
 }
 .site-header.is-solid {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: saturate(160%) blur(10px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: none;
   box-shadow: 0 2px 20px rgba(12, 24, 38, 0.06);
 }
 /* Light nav text while transparent over the hero */
@@ -128,11 +128,11 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: 1rem;
+  padding-block: 1.6rem;
 }
 .brand {
   font-weight: 600;
-  font-size: 1.15rem;
+  font-size: 1.5rem;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
@@ -141,7 +141,7 @@ img {
 }
 .nav-list {
   display: flex;
-  gap: 1.6rem;
+  gap: 2.1rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -150,7 +150,7 @@ img {
 .nav-list a {
   color: var(--ink-soft);
   font-weight: 500;
-  font-size: 0.98rem;
+  font-size: 1.15rem;
 }
 .nav-list a:hover {
   color: var(--evergreen);
@@ -186,7 +186,6 @@ img {
   min-height: clamp(300px, 44vw, 480px);
   overflow: hidden;
   background: linear-gradient(135deg, var(--evergreen), var(--evergreen-dark));
-  border-bottom: 4px solid var(--evergreen);
 }
 .page-hero--lg {
   min-height: clamp(360px, 52vw, 580px);
