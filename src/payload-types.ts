@@ -650,6 +650,7 @@ export interface CommunityPage {
 export interface WorkPage {
   id: number;
   heading?: string | null;
+  heroImage?: (number | null) | Media;
   entries?:
     | {
         title: string;
@@ -779,6 +780,7 @@ export interface CommunityPageSelect<T extends boolean = true> {
  */
 export interface WorkPageSelect<T extends boolean = true> {
   heading?: T;
+  heroImage?: T;
   entries?:
     | T
     | {

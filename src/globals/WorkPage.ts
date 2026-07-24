@@ -13,6 +13,11 @@ export const WorkPage: GlobalConfig = {
       defaultValue: 'Work',
     },
     {
+      name: 'heroImage',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
       name: 'entries',
       type: 'array',
       label: 'Work Entries',

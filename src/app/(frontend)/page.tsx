@@ -15,7 +15,10 @@ export default async function HomePage() {
 
   const photos = (home.images ?? [])
     .map((i) => ({ url: mediaUrl(i.image), alt: mediaAlt(i.image, 'Jeff Strickler') }))
-    .filter((p) => p.url)
+    .filter((p): p is { url: string; alt: string } => Boolean(p.url))
+
+  const banner = photos[0]
+  const sidePhoto = photos[1]
 
   const links =
     settings.footerLinks && settings.footerLinks.length > 0
@@ -27,38 +30,44 @@ export default async function HomePage() {
         ]
 
   return (
-    <div className="hero">
-      <div className="container hero-grid">
-        <div>
-          <p className="eyebrow">{settings.tagline ?? 'Made in Cascadia'}</p>
-          <h1>{home.heading ?? 'Hello Friend -'}</h1>
-          <RichText data={home.intro} className="lead-copy" />
+    <>
+      {banner && (
+        <div className="home-banner">
+          <img src={banner.url} alt={banner.alt} />
         </div>
+      )}
 
-        <div className={`hero-photos ${photos.length <= 1 ? 'hero-photos--single' : ''}`}>
-          {photos.length > 0 ? (
-            photos.map((p, i) => <img key={i} src={p.url as string} alt={p.alt} />)
-          ) : (
-            <div className="empty-state">Add header photos in the CMS.</div>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div>
+            <p className="eyebrow">{settings.tagline ?? 'Made in Cascadia'}</p>
+            <h1>{home.heading ?? 'Hello Friend -'}</h1>
+            <RichText data={home.intro} />
+          </div>
+
+          {sidePhoto && (
+            <div className="hero-photos hero-photos--single">
+              <img src={sidePhoto.url} alt={sidePhoto.alt} />
+            </div>
           )}
         </div>
-      </div>
 
-      <div className="container" style={{ marginTop: '2rem' }}>
-        <h2>{home.linksHeading ?? 'All the Things'}</h2>
-        <div className="home-links">
-          {links.map((item) => (
-            <Link
-              key={`${item.label}-${item.href}`}
-              href={item.href ?? '/'}
-              className="home-link-card"
-            >
-              <span>{item.label}</span>
-              <span className="arrow">→</span>
-            </Link>
-          ))}
+        <div className="container home-links-wrap">
+          <h2>{home.linksHeading ?? 'All the Things'}</h2>
+          <div className="home-links">
+            {links.map((item) => (
+              <Link
+                key={`${item.label}-${item.href}`}
+                href={item.href ?? '/'}
+                className="home-link-card"
+              >
+                <span>{item.label}</span>
+                <span className="arrow">→</span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   )
 }

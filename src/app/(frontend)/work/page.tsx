@@ -12,6 +12,7 @@ export const metadata: Metadata = { title: 'Work' }
 
 export default async function WorkPage() {
   const data = await getGlobal<WorkPageType>('work-page')
+  const heroUrl = mediaUrl(data.heroImage)
 
   return (
     <>
@@ -19,6 +20,9 @@ export default async function WorkPage() {
         <div className="container">
           <p className="eyebrow">Experience</p>
           <h1>{data.heading ?? 'Work'}</h1>
+          {heroUrl && (
+            <img className="hero-image" src={heroUrl} alt={mediaAlt(data.heroImage, 'Jeff Strickler at work')} />
+          )}
         </div>
       </section>
 

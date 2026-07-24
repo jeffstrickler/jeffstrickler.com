@@ -81,6 +81,7 @@ async function seed() {
     home1: await upsertMedia(payload, 'jeff-1.jpg', 'Jeff Strickler'),
     home2: await upsertMedia(payload, 'jeff-2.jpg', 'Jeff Strickler'),
     community: await upsertMedia(payload, 'community.jpg', 'Jeff in the community'),
+    workHero: await upsertMedia(payload, 'work-hero.jpg', 'Jeff Strickler'),
     realEstate: await upsertMedia(payload, 'real-estate.jpg', 'A home in the Walla Walla Valley'),
     tech: await upsertMedia(payload, 'tech.jpg', 'Software development'),
   }
@@ -190,6 +191,7 @@ async function seed() {
     slug: 'work-page',
     data: {
       heading: 'Work',
+      heroImage: media.workHero,
       entries: [
         {
           title: 'Real Estate',
