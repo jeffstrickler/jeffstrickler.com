@@ -1,0 +1,20 @@
+# Local development database.
+# Start with:  docker compose up -d
+# Your .env DATABASE_URL should then be:
+#   postgres://payload:payload@localhost:5433/jeffstrickler
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: payload
+      POSTGRES_DB: jeffstrickler
+    ports:
+      # Host 5433 -> container 5432 (5432 is often already in use locally)
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
