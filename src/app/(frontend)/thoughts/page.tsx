@@ -27,7 +27,6 @@ export default async function ThoughtsPage() {
   return (
     <>
       <PageHero
-        eyebrow="The Blog"
         title={page.heading ?? 'Thoughts'}
         subtitle={page.subtitle ?? 'This is the place where I share my thoughts.'}
         imageUrl={mediaUrl(page.heroImage)}
