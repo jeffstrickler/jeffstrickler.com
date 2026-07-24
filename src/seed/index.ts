@@ -182,6 +182,15 @@ async function seed() {
             { role: 'Member, Executive Committee' },
           ],
         },
+        {
+          title: 'Walla Walla Property Inventory',
+          description:
+            'A tool for understanding the dynamics of Walla Walla County real estate.',
+          link: {
+            label: 'Explore the Property Inventory',
+            url: 'https://www.wallawallapropertyinventory.org',
+          },
+        },
       ],
     },
   })

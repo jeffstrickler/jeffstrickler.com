@@ -633,12 +633,20 @@ export interface CommunityPage {
   groups?:
     | {
         title: string;
+        /**
+         * Optional intro text for the box (shown above any list).
+         */
+        description?: string | null;
         items?:
           | {
               role: string;
               id?: string | null;
             }[]
           | null;
+        link?: {
+          label?: string | null;
+          url?: string | null;
+        };
         id?: string | null;
       }[]
     | null;
@@ -776,11 +784,18 @@ export interface CommunityPageSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        description?: T;
         items?:
           | T
           | {
               role?: T;
               id?: T;
+            };
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
             };
         id?: T;
       };

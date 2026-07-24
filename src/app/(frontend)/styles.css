@@ -331,6 +331,21 @@ img {
   padding-bottom: 0.6rem;
   margin-bottom: 0.9rem;
 }
+.group-desc {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  margin: 0 0 1rem;
+}
+.group-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--evergreen);
+}
+.group-link:hover {
+  color: var(--evergreen-dark);
+}
 .group-card ul {
   list-style: none;
   margin: 0;
