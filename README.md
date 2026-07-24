@@ -128,6 +128,32 @@ disk for uploaded media.
   uploaded media to reset on redeploys (or switch Media to S3/R2 storage via
   `@payloadcms/storage-s3`).
 
+## Email (contact-form notifications)
+
+Submissions to the Connect form are saved to the **Contact Submissions**
+collection _and_ emailed to the site owner via [Resend](https://resend.com).
+The email is sent from an `afterChange` hook on the collection, so it fires for
+any new submission (form, REST API, or admin) and sets `reply-to` to the
+sender's address — you can reply directly from your inbox.
+
+Configuration is env-driven and **optional locally**: with no `RESEND_API_KEY`,
+Payload logs the email to the console instead of sending, so dev needs no setup.
+
+| Env var              | Purpose                                            |
+| -------------------- | -------------------------------------------------- |
+| `RESEND_API_KEY`     | Resend API key. Unset ⇒ emails log to console.     |
+| `EMAIL_FROM_ADDRESS` | Verified sender address (default `noreply@jeffstrickler.com`) |
+| `EMAIL_FROM_NAME`    | Sender display name (default `Jeff Strickler`)     |
+| `CONTACT_TO_EMAIL`   | Where notifications are sent (default `contact@jeffstrickler.com`) |
+
+To enable real sending:
+
+1. Create a [Resend](https://resend.com) account and **verify the
+   `jeffstrickler.com` domain** (add the DNS records Resend gives you).
+2. Create an API key and set `RESEND_API_KEY` (in `.env` locally, or in the
+   Render dashboard — `render.yaml` already declares it as a secret).
+3. Make sure `EMAIL_FROM_ADDRESS` uses the verified domain.
+
 ## Media storage
 
 Uploads are written to `MEDIA_DIR` (a Render persistent disk in production,

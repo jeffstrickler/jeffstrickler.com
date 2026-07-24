@@ -48,3 +48,13 @@ services:
       # https://jeffstrickler-web.onrender.com or your custom domain), then redeploy.
       - key: NEXT_PUBLIC_SERVER_URL
         sync: false
+      # --- Email (Resend) for contact-form notifications ---
+      # Paste your Resend API key in the Render dashboard (kept secret).
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM_ADDRESS
+        value: noreply@jeffstrickler.com
+      - key: EMAIL_FROM_NAME
+        value: Jeff Strickler
+      - key: CONTACT_TO_EMAIL
+        value: contact@jeffstrickler.com

@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -43,5 +44,16 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
+  // Only wire Resend when a key is present; locally (no key) Payload falls back
+  // to logging emails to the console, so dev keeps working without setup.
+  ...(process.env.RESEND_API_KEY
+    ? {
+        email: resendAdapter({
+          apiKey: process.env.RESEND_API_KEY,
+          defaultFromAddress: process.env.EMAIL_FROM_ADDRESS || 'noreply@jeffstrickler.com',
+          defaultFromName: process.env.EMAIL_FROM_NAME || 'Jeff Strickler',
+        }),
+      }
+    : {}),
   sharp,
 })
