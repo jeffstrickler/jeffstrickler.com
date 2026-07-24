@@ -34,8 +34,6 @@ export default async function HomePage() {
     <>
       <PageHero
         size="lg"
-        eyebrow={settings.tagline ?? 'Made in Cascadia'}
-        title={home.heading ?? 'Hello Friend -'}
         imageUrl={banner?.url}
         imageAlt={banner?.alt ?? 'Jeff Strickler'}
       />
@@ -43,6 +41,7 @@ export default async function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
+            {home.heading && <p className="hero-greeting">{home.heading}</p>}
             <RichText data={home.intro} />
           </div>
 

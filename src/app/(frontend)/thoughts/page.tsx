@@ -3,29 +3,35 @@ export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import React from 'react'
 import type { Metadata } from 'next'
-import { getPayloadClient } from '@/lib/payload'
+import { getPayloadClient, getGlobal } from '@/lib/payload'
 import { mediaUrl, mediaAlt } from '@/lib/media'
 import { formatDate } from '@/lib/format'
 import { PageHero } from '@/components/PageHero'
+import type { ThoughtsPage as ThoughtsPageType } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Thoughts' }
 
 export default async function ThoughtsPage() {
   const payload = await getPayloadClient()
-  const { docs } = await payload.find({
-    collection: 'posts',
-    sort: '-publishedDate',
-    depth: 1,
-    limit: 100,
-    overrideAccess: false,
-  })
+  const [page, { docs }] = await Promise.all([
+    getGlobal<ThoughtsPageType>('thoughts-page'),
+    payload.find({
+      collection: 'posts',
+      sort: '-publishedDate',
+      depth: 1,
+      limit: 100,
+      overrideAccess: false,
+    }),
+  ])
 
   return (
     <>
       <PageHero
         eyebrow="The Blog"
-        title="Thoughts"
-        subtitle="This is the place where I share my thoughts."
+        title={page.heading ?? 'Thoughts'}
+        subtitle={page.subtitle ?? 'This is the place where I share my thoughts.'}
+        imageUrl={mediaUrl(page.heroImage)}
+        imageAlt={mediaAlt(page.heroImage, 'Thoughts')}
       />
 
       <section className="section">

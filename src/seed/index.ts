@@ -82,6 +82,7 @@ async function seed() {
     home2: await upsertMedia(payload, 'jeff-2.jpg', 'Jeff Strickler'),
     community: await upsertMedia(payload, 'community.jpg', 'Jeff in the community'),
     workHero: await upsertMedia(payload, 'work-hero.jpg', 'Jeff Strickler'),
+    thoughtsHero: await upsertMedia(payload, 'thoughts-hero.jpg', 'Thoughts'),
     realEstate: await upsertMedia(payload, 'real-estate.jpg', 'A home in the Walla Walla Valley'),
     tech: await upsertMedia(payload, 'tech.jpg', 'Software development'),
   }
@@ -231,6 +232,17 @@ async function seed() {
     },
   })
   payload.logger.info('Updated Work Page.')
+
+  // ---- Thoughts Page ----
+  await payload.updateGlobal({
+    slug: 'thoughts-page',
+    data: {
+      heading: 'Thoughts',
+      subtitle: 'This is the place where I share my thoughts.',
+      heroImage: media.thoughtsHero,
+    },
+  })
+  payload.logger.info('Updated Thoughts Page.')
 
   // ---- Contact Page ----
   await payload.updateGlobal({

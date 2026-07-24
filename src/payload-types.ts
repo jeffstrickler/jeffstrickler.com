@@ -98,6 +98,7 @@ export interface Config {
     'home-page': HomePage;
     'community-page': CommunityPage;
     'work-page': WorkPage;
+    'thoughts-page': ThoughtsPage;
     'contact-page': ContactPage;
   };
   globalsSelect: {
@@ -105,6 +106,7 @@ export interface Config {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'community-page': CommunityPageSelect<false> | CommunityPageSelect<true>;
     'work-page': WorkPageSelect<false> | WorkPageSelect<true>;
+    'thoughts-page': ThoughtsPageSelect<false> | ThoughtsPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
   };
   locale: null;
@@ -686,6 +688,18 @@ export interface WorkPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thoughts-page".
+ */
+export interface ThoughtsPage {
+  id: number;
+  heading?: string | null;
+  subtitle?: string | null;
+  heroImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact-page".
  */
 export interface ContactPage {
@@ -796,6 +810,18 @@ export interface WorkPageSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thoughts-page_select".
+ */
+export interface ThoughtsPageSelect<T extends boolean = true> {
+  heading?: T;
+  subtitle?: T;
+  heroImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

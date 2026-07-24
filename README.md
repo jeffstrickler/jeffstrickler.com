@@ -22,7 +22,8 @@ Editable in the Payload admin at `/admin`.
 | `Site Settings` | Nav, footer links, phone/email, social URLs, tagline |
 | `Home Page`     | Greeting, intro, header photos |
 | `Community Page`| Involvement groups + roles |
-| `Work Page`     | Work history entries |
+| `Work Page`     | Work history entries + hero image |
+| `Thoughts Page` | Blog landing heading, subtitle + hero image |
 | `Contact Page`  | Connect headline + form copy |
 
 **Collections:**

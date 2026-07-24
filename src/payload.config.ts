@@ -15,6 +15,7 @@ import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 import { CommunityPage } from './globals/CommunityPage'
 import { WorkPage } from './globals/WorkPage'
+import { ThoughtsPage } from './globals/ThoughtsPage'
 import { ContactPage } from './globals/ContactPage'
 
 const filename = fileURLToPath(import.meta.url)
@@ -31,7 +32,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Posts, Projects, ContactSubmissions],
-  globals: [SiteSettings, HomePage, CommunityPage, WorkPage, ContactPage],
+  globals: [SiteSettings, HomePage, CommunityPage, WorkPage, ThoughtsPage, ContactPage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

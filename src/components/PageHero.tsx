@@ -14,7 +14,7 @@ export function PageHero({
   imageAlt = '',
   size = 'md',
 }: {
-  title: string
+  title?: string | null
   eyebrow?: string | null
   subtitle?: string | null
   imageUrl?: string | null
@@ -27,7 +27,7 @@ export function PageHero({
       <div className="page-hero-scrim" aria-hidden="true" />
       <div className="container page-hero-content">
         {eyebrow && <p className="eyebrow page-hero-eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        {title && <h1>{title}</h1>}
         {subtitle && <p className="page-hero-subtitle">{subtitle}</p>}
       </div>
     </header>
