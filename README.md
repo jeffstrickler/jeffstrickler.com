@@ -76,6 +76,8 @@ npm run dev
 | `npm run dev`                       | Dev server                                 |
 | `npm run build` / `npm start`       | Production build / serve                   |
 | `npm run seed`                      | Populate DB with initial content (one-time)|
+| `npm run seed:verify`               | Read-only content + media-file report       |
+| `npm run bootstrap:prod`            | Guarded first-run setup (Render Shell only) |
 | `npm run generate:types`            | Regenerate `src/payload-types.ts`          |
 | `npm run payload migrate:create`    | Create a migration after schema changes    |
 | `npm run payload migrate`           | Apply pending migrations                   |
@@ -107,14 +109,23 @@ disk for uploaded media.
    - `PAYLOAD_SECRET` is generated automatically.
    - `MEDIA_DIR=/var/data/media` points uploads at the persistent disk.
 3. First deploy runs `npm run payload migrate` (creates the schema).
-4. **Seed once** after the first successful deploy — open the web service's
+4. **Bootstrap once** after the first successful deploy — open the web service's
    **Shell** in Render and run:
    ```bash
-   npm run seed
+   npm run bootstrap:prod
    ```
-   This creates the admin user and all page content. _Do not_ re-run it on later
-   deploys; it overwrites global content. (Alternatively, skip seeding and create
-   the first admin + content by hand in `/admin`.)
+   This applies migrations, seeds the admin user and all page content, then
+   verifies every media row has its file on disk.
+
+   It must run **in the Render Shell**, not on your laptop. The seed uploads
+   images through Payload, which writes them to the filesystem of whatever
+   machine runs it — pointing it at the production database from your Mac
+   creates rows referencing files that only exist locally, so every image on the
+   live site 404s. The script refuses to run against a `localhost` database or
+   without `MEDIA_DIR` set, to make that mistake hard.
+
+   _Do not_ re-run it once you've started editing pages in `/admin` — it
+   rewrites every global from `src/seed/index.ts` and would revert those edits.
 5. Set **`NEXT_PUBLIC_SERVER_URL`** to the live URL (e.g.
    `https://jeffstrickler-web.onrender.com` or the custom domain) and redeploy.
 6. Point the `jeffstrickler.com` DNS at Render and add the custom domain in the
