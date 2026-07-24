@@ -1,19 +1,20 @@
 :root {
   --font-sans: var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --ink: #1f2421;
-  --ink-soft: #4a544d;
-  --muted: #6b756d;
-  --line: #e4e2db;
+  --ink: #1b2530;
+  --ink-soft: #445565;
+  --muted: #6a7683;
+  --line: #e3e7ec;
   --bg: #ffffff;
-  --bg-warm: #f6f4ef;
-  --evergreen: #2f5d50;
-  --evergreen-dark: #234439;
-  --accent: #b9754c;
+  --bg-warm: #f4f6f9;
+  /* Brand blue (variable names kept as --evergreen* for minimal churn) */
+  --evergreen: #1f4e79;
+  --evergreen-dark: #16385a;
+  --accent: #c98a3c;
 
   --maxw: 1100px;
   --radius: 14px;
-  --shadow: 0 12px 40px rgba(31, 36, 33, 0.08);
+  --shadow: 0 12px 40px rgba(27, 37, 48, 0.1);
 }
 
 *,
@@ -447,7 +448,7 @@ img {
 .form textarea:focus {
   outline: none;
   border-color: var(--evergreen);
-  box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.12);
+  box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.15);
 }
 .form button {
   justify-self: start;
@@ -474,7 +475,7 @@ img {
   font-size: 0.95rem;
 }
 .form-status.success {
-  background: #e7f1ed;
+  background: #e4edf6;
   color: var(--evergreen-dark);
 }
 .form-status.error {
@@ -486,7 +487,7 @@ img {
 .site-footer {
   flex-shrink: 0;
   background: var(--evergreen-dark);
-  color: #d9e3de;
+  color: #cfdae8;
   margin-top: 4rem;
 }
 .footer-inner {
@@ -502,7 +503,7 @@ img {
   margin-bottom: 0.75rem;
 }
 .site-footer a {
-  color: #d9e3de;
+  color: #cfdae8;
 }
 .site-footer a:hover {
   color: #fff;
@@ -528,7 +529,7 @@ img {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(47, 93, 80, 0.1);
+  background: rgba(31, 78, 121, 0.1);
   color: var(--evergreen);
   transition:
     background 0.15s ease,
@@ -554,7 +555,7 @@ img {
   padding-block: 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.85rem;
-  color: #a9b8b1;
+  color: #9fb0c4;
 }
 
 /* ---------- Responsive ---------- */

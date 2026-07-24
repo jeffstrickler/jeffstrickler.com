@@ -1,4 +1,7 @@
 import 'dotenv/config'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import type { Payload } from 'payload'
 import { getPayload } from 'payload'
 import config from '../payload.config'
 import { paragraphs, richText, paragraph, bulletList } from './lexical'
@@ -6,34 +9,82 @@ import { paragraphs, richText, paragraph, bulletList } from './lexical'
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@jeffstrickler.com'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'ChangeMe123!'
 
+const assetsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'assets')
+
+/**
+ * Upload an image from src/seed/assets into the Media collection, reusing the
+ * existing doc if one with the same filename is already there (idempotent).
+ * Returns the media doc id.
+ */
+async function upsertMedia(payload: Payload, filename: string, alt: string): Promise<number> {
+  const existing = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: filename } },
+    limit: 1,
+  })
+  if (existing.docs[0]) return existing.docs[0].id as number
+
+  const doc = await payload.create({
+    collection: 'media',
+    data: { alt },
+    filePath: path.join(assetsDir, filename),
+  })
+  return doc.id as number
+}
+
 const projects = [
-  { title: 'Work', slug: 'work', tagline: "Pimpin' ain't easy", date: '2020-09-15' },
+  {
+    title: 'Work',
+    slug: 'work',
+    tagline: "Pimpin' ain't easy",
+    date: '2020-09-15',
+    cover: 'real-estate.jpg',
+  },
   {
     title: 'Cats',
     slug: 'cats',
     tagline: 'Because everyone needs more Felis catus in their lives',
     date: '2020-09-14',
+    cover: 'cats.jpg',
   },
-  { title: 'Bats', slug: 'bats', tagline: '', date: '2020-09-14' },
+  { title: 'Bats', slug: 'bats', tagline: '', date: '2020-09-14', cover: 'bats.jpg' },
   {
     title: 'Chickens',
     slug: 'chickens',
     tagline: 'Learn more about our Gallus gallus domesticus',
     date: '2020-09-13',
+    cover: 'chickens.jpg',
   },
-  { title: 'Food', slug: 'food', tagline: 'Culinary exploits and experiments', date: '2020-09-10' },
-  { title: 'Garden', slug: 'garden', tagline: 'We grow things', date: '2020-09-10' },
+  {
+    title: 'Food',
+    slug: 'food',
+    tagline: 'Culinary exploits and experiments',
+    date: '2020-09-10',
+    cover: 'food.jpg',
+  },
+  { title: 'Garden', slug: 'garden', tagline: 'We grow things', date: '2020-09-10', cover: 'garden.jpg' },
   {
     title: 'Bees',
     slug: 'bees',
     tagline: 'Honey, wax, and pollinated flowers coming to a yard near me.',
     date: '2019-03-21',
+    cover: 'bees.jpg',
   },
 ]
 
 async function seed() {
   const payload = await getPayload({ config: await config })
   payload.logger.info('— Seeding jeffstrickler.com —')
+
+  // ---- Media (uploaded from src/seed/assets) ----
+  const media = {
+    home1: await upsertMedia(payload, 'jeff-1.jpg', 'Jeff Strickler'),
+    home2: await upsertMedia(payload, 'jeff-2.jpg', 'Jeff Strickler'),
+    community: await upsertMedia(payload, 'community.jpg', 'Jeff in the community'),
+    realEstate: await upsertMedia(payload, 'real-estate.jpg', 'A home in the Walla Walla Valley'),
+    tech: await upsertMedia(payload, 'tech.jpg', 'Software development'),
+  }
+  payload.logger.info('Uploaded / linked page media.')
 
   // ---- Admin user ----
   const existingUsers = await payload.count({ collection: 'users' })
@@ -83,6 +134,7 @@ async function seed() {
     data: {
       heading: 'Hello Friend -',
       linksHeading: 'All the Things',
+      images: [{ image: media.home1 }, { image: media.home2 }],
       intro: paragraphs([
         'I live in Walla Walla, Washington with two of my three children. My life partner Amanda lives in Pasco. We dedicate much of our time and energy to civic activities in these two communities. You’ll find I enjoy a host of projects and endeavors.',
         'Life is short, therefore we should engage in as many enriching acts and passions as our budget and calendar enables. Embrace every opportunity for new experiences and encounters. Life was not meant to be spent in long commutes or glued to media consumption. I offer this glimpse into my thoughts and world in hopes that we might mutually benefit.',
@@ -97,6 +149,7 @@ async function seed() {
     data: {
       heading: 'Community',
       subheading: 'Ways I Support My Community',
+      heroImage: media.community,
       groups: [
         {
           title: 'Community Leadership',
@@ -146,10 +199,12 @@ async function seed() {
             'It is a joy to see people in homes that fit their lives and to see for my clients the wealth-building benefits that real estate can play as part of everyone’s financial portfolio.',
           ]),
           cta: { label: 'Connect with me', href: '/contact-us' },
+          image: media.realEstate,
         },
         {
           title: 'Tech',
           period: '1996 - 2020',
+          image: media.tech,
           body: richText([
             paragraph(
               'Beginning somewhere back in the 90s, I did just about everything you could think of in the software world, including:',
@@ -195,11 +250,13 @@ async function seed() {
       where: { slug: { equals: p.slug } },
       limit: 1,
     })
+    const coverImage = await upsertMedia(payload, p.cover, `${p.title} project`)
     const data = {
       title: p.title,
       slug: p.slug,
       tagline: p.tagline,
       date: new Date(p.date).toISOString(),
+      coverImage,
       _status: 'published' as const,
       content: paragraphs([p.tagline || `${p.title} — more coming soon.`]),
     }
