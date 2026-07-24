@@ -19,7 +19,6 @@ export default async function ContactUsPage() {
   return (
     <>
       <PageHero
-        eyebrow={settings.tagline ?? 'Made in Cascadia'}
         title={contact.heading ?? "Let's Connect"}
         subtitle={contact.subheading}
       />

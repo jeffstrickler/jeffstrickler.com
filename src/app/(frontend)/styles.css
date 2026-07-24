@@ -92,14 +92,36 @@ img {
   padding-inline: 1.5rem;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header (overlays the hero) ---------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.85);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.site-header.is-transparent {
+  background: linear-gradient(to bottom, rgba(8, 18, 30, 0.55), rgba(8, 18, 30, 0));
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-solid {
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: saturate(160%) blur(10px);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 20px rgba(12, 24, 38, 0.06);
+}
+/* Light nav text while transparent over the hero */
+.site-header.is-transparent .brand,
+.site-header.is-transparent .nav-list a {
+  color: #fff;
+}
+.site-header.is-transparent .brand:hover,
+.site-header.is-transparent .nav-list a:hover {
+  color: rgba(255, 255, 255, 0.75);
 }
 .header-inner {
   display: flex;
