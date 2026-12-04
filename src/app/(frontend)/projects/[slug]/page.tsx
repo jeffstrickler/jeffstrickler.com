@@ -1,24 +1,15 @@
-export const dynamic = 'force-dynamic'
-
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import type { Metadata } from 'next'
-import { getPayloadClient } from '@/lib/payload'
-import { mediaUrl, mediaAlt } from '@/lib/media'
+import { getEntry, staticParamsFor } from '@/lib/entries'
 import { formatDate } from '@/lib/format'
-import { RichText } from '@/components/RichText'
+import { Markdown } from '@/components/Markdown'
 
-async function getProject(slug: string) {
-  const payload = await getPayloadClient()
-  const { docs } = await payload.find({
-    collection: 'projects',
-    where: { slug: { equals: slug } },
-    depth: 2,
-    limit: 1,
-    overrideAccess: false,
-  })
-  return docs[0] ?? null
+// Static export: one page per Markdown file in src/content/projects/.
+export const dynamicParams = false
+export function generateStaticParams() {
+  return staticParamsFor('projects')
 }
 
 export async function generateMetadata({
@@ -26,21 +17,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params
-  const project = await getProject(slug)
+  const project = getEntry('projects', (await params).slug)
   if (!project) return { title: 'Not Found' }
-  return {
-    title: project.title,
-    description: project.tagline ?? undefined,
-  }
+  return { title: project.title, description: project.summary ?? undefined }
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const project = await getProject(slug)
+  const project = getEntry('projects', (await params).slug)
   if (!project) notFound()
-
-  const cover = mediaUrl(project.coverImage)
 
   return (
     <section className="section">
@@ -50,12 +34,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             ← All projects
           </Link>
           <h1>{project.title}</h1>
-          {project.tagline && <p className="lead">{project.tagline}</p>}
+          {project.summary && <p className="lead">{project.summary}</p>}
           {project.date && <p className="article-meta">{formatDate(project.date)}</p>}
-          {cover && (
-            <img className="article-cover" src={cover} alt={mediaAlt(project.coverImage, project.title)} />
+          {project.cover && (
+            <img className="article-cover" src={project.cover} alt={project.coverAlt} />
           )}
-          <RichText data={project.content} />
+          <Markdown text={project.body} />
         </article>
       </div>
     </section>

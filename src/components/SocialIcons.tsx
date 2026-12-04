@@ -1,7 +1,6 @@
 import React from 'react'
-import type { SiteSetting } from '@/payload-types'
+import type { Social } from '@/content/site'
 
-type Social = NonNullable<SiteSetting['social']>
 
 const icons: Record<string, React.ReactNode> = {
   linkedin: (

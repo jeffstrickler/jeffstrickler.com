@@ -1,39 +1,23 @@
 {
   "name": "jeffstrickler-com",
   "version": "1.0.0",
-  "description": "jeffstrickler.com — Next.js + Payload CMS",
+  "description": "jeffstrickler.com — static Next.js site (content in src/content/)",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20.9.0"
   },
   "scripts": {
-    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
-    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
-    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
-    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
-    "seed": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" tsx src/seed/index.ts",
-    "seed:verify": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" tsx src/seed/verify.ts",
-    "bootstrap:prod": "./scripts/bootstrap-production.sh",
-    "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint .",
+    "preview": "npx -y serve out"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "3.86.0",
-    "@payloadcms/email-resend": "3.86.0",
-    "@payloadcms/next": "3.86.0",
-    "@payloadcms/richtext-lexical": "3.86.0",
-    "@payloadcms/ui": "3.86.0",
-    "cross-env": "10.1.0",
-    "dotenv": "16.4.7",
-    "graphql": "^16.8.1",
+    "marked": "^16.4.2",
     "next": "16.2.7",
-    "payload": "3.86.0",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "sharp": "0.34.2"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
     "@types/node": "24.12.3",
@@ -42,7 +26,6 @@
     "eslint": "^9.16.0",
     "eslint-config-next": "16.2.7",
     "prettier": "^3.4.2",
-    "tsx": "4.22.4",
     "typescript": "6.0.3"
   }
 }

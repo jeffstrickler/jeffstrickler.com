@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
-import type { SiteSetting } from '@/payload-types'
+import type { Site } from '@/content/site'
 
 const fallbackNav = [
   { label: 'Home', href: '/' },
@@ -12,7 +12,7 @@ const fallbackNav = [
   { label: 'Connect', href: '/contact-us' },
 ]
 
-export function Header({ settings }: { settings: SiteSetting }) {
+export function Header({ settings }: { settings: Site }) {
   const nav = settings.nav && settings.nav.length > 0 ? settings.nav : fallbackNav
 
   // Transparent over the hero at the top; solid once the user scrolls.
