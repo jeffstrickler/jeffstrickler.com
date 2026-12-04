@@ -1,24 +1,15 @@
-export const dynamic = 'force-dynamic'
-
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import type { Metadata } from 'next'
-import { getPayloadClient } from '@/lib/payload'
-import { mediaUrl, mediaAlt } from '@/lib/media'
+import { getEntry, staticParamsFor } from '@/lib/entries'
 import { formatDate } from '@/lib/format'
-import { RichText } from '@/components/RichText'
+import { Markdown } from '@/components/Markdown'
 
-async function getPost(slug: string) {
-  const payload = await getPayloadClient()
-  const { docs } = await payload.find({
-    collection: 'posts',
-    where: { slug: { equals: slug } },
-    depth: 2,
-    limit: 1,
-    overrideAccess: false,
-  })
-  return docs[0] ?? null
+// Static export: one page per Markdown file in src/content/posts/, nothing else.
+export const dynamicParams = false
+export function generateStaticParams() {
+  return staticParamsFor('posts')
 }
 
 export async function generateMetadata({
@@ -26,21 +17,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params
-  const post = await getPost(slug)
+  const post = getEntry('posts', (await params).slug)
   if (!post) return { title: 'Not Found' }
-  return {
-    title: post.title,
-    description: post.excerpt ?? undefined,
-  }
+  return { title: post.title, description: post.summary ?? undefined }
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const post = await getPost(slug)
+  const post = getEntry('posts', (await params).slug)
   if (!post) notFound()
-
-  const cover = mediaUrl(post.featuredImage)
 
   return (
     <section className="section">
@@ -50,13 +34,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             ← All thoughts
           </Link>
           <h1>{post.title}</h1>
-          {post.publishedDate && (
-            <p className="article-meta">{formatDate(post.publishedDate)}</p>
-          )}
-          {cover && (
-            <img className="article-cover" src={cover} alt={mediaAlt(post.featuredImage, post.title)} />
-          )}
-          <RichText data={post.content} />
+          {post.date && <p className="article-meta">{formatDate(post.date)}</p>}
+          {post.cover && <img className="article-cover" src={post.cover} alt={post.coverAlt} />}
+          <Markdown text={post.body} />
         </article>
       </div>
     </section>

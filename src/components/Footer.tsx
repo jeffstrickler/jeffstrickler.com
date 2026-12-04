@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
-import type { SiteSetting } from '@/payload-types'
+import type { Site } from '@/content/site'
 import { SocialIcons } from './SocialIcons'
+import { CurrentYear } from './CurrentYear'
 
 const fallbackFooterLinks = [
   { label: 'Home', href: '/' },
@@ -10,7 +11,7 @@ const fallbackFooterLinks = [
   { label: 'Work', href: '/work' },
 ]
 
-export function Footer({ settings }: { settings: SiteSetting }) {
+export function Footer({ settings }: { settings: Site }) {
   const links =
     settings.footerLinks && settings.footerLinks.length > 0
       ? settings.footerLinks
@@ -49,7 +50,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
       <div className="container footer-bottom">
         <span>{settings.tagline ?? 'Made in Cascadia'}</span>
         <span>
-          © {new Date().getFullYear()} {settings.siteTitle ?? 'Jeff Strickler'}
+          © <CurrentYear /> {settings.siteTitle ?? 'Jeff Strickler'}
         </span>
       </div>
     </footer>
